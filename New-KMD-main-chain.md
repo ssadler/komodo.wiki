@@ -1,5 +1,3 @@
-# New KMD main chain
-
 ## Why make a new chain?
 
 I've been saying for a while, working with a Bitcoin fork is like trying to keep an 80 year old in the Olympics.
