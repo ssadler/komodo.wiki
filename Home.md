@@ -30,8 +30,9 @@ Another reason to make a new chain, is that we can easily get a massive performa
 1. Create a token on KMD and run your ICO
 2. Download our main-chain and develop your application using your choice of language, against the API we provide
 3. Deploy your assetchain on your own machines; Register it with the KMD main chain.
-4. Make it fungible with the token you created earlier. Register also the public keys required to make a notarisation of your application.
-5. Create a web interface for it, etc etc.
+4. Make it fungible with the token you created earlier, or simply airdrop your token to your new chain.
+5. Register also the public keys required to make a notarisation of your application against the main chain.
+6. Create a web interface for it, get people using it, etc etc. You're in control.
 
 ## What role do our notaries play?
 
