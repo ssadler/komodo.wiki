@@ -43,3 +43,10 @@ Our notaries will run the main chain, which will be a multicore application, run
 Linear scalability. The bottleneck of the current architecture is each notary having to run each assetchain; O(notaries*assetchains), similar to quadratic scalability. When the notaries just need to run a fixed number of chains, independently of how many assetchains there are, then we are back to linear scalability.
 
 In truth, running 1000 instances of komodod is a big headache, each instance uses 1GB of ram even if it's doing nothing. And application developers won't be able to convince notaries to run all of their on-chain functions. The notaries become a choke-point.
+
+## Why is this better than the Ethereum programming model?
+
+Two reasons:
+
+1. The Ethereum programming model is too unforgiving, because the fates of all applications are intertwined; in reality, people will always make mistakes and there needs to be acceptance of that. There is alot of money tied up in Ethereum contracts that had bugs but nothing can be done about that unless Vitalik decides it's worthwhile.
+2. Solidity is an alien programming environment, and in reality you can program smart contracts in any language you like. The whole requirement to execute untrusted code in a way that it won't DOS the entire system is unneccesary if small groups of people that trust each other can get together. That doesn't mean you need to trust the users. (todo: make this section better)
