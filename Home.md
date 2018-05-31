@@ -10,7 +10,9 @@ In order for KMD to thrive what we need to see is adoption by people with real u
 
 We can achieve this by leveraging our current architecture of having a main chain that tracks assetchains, with security provided by our notaries, and additionally making it easy to implement assetchains, that piggyback on our main chain for security, but also perform useful domain functions that an external developer can easily implement.
 
-In order for this to happen, our main chain needs the following:
+In order for this to happen, our main chain could use some upgrades.
+
+## What do we need to see in our main chain to support an ecosystem of assetchains running custom apps?
 
 * Assetchain tracker, so that application developers can create their own notary groups, and notarise their chain against ours.
 * Permissioning for assetchain tracker, so that assetchain administrators can decide what other chains to be fungible with or do business with.
@@ -21,5 +23,16 @@ In order for this to happen, our main chain needs the following:
 
 This is not all intended using an on-chain virtual machine such as EVM; the idea is not to create a virtual machine with a gas price and contract suicides and all that stuff. The idea is to write all the main chain functionality in C++ or similar, and for all the user-created applications to be programmed directly into assetchains by application developers, using an API that we provide and document, and using a language of their choice.
 
-Another reason to make a new chain, is that we can easily get a massive performance boost.
+Another reason to make a new chain, is that we can easily get a massive performance boost. The above functionalities would be nigh on impossible to write using a Bitcoin codebase, and if you did, performance would still not be enough.
 
+## What then is the story for assetchain developers if they want to build on us?
+
+1. Create a token on KMD and run your ICO
+2. Download our main-chain and develop your application using your choice of language, against the API we provide
+3. Deploy your assetchain on your own machines; Register it with the KMD main chain.
+4. Make it fungible with the token you created earlier. Register also the public keys required to make a notarisation of your application.
+5. Create a web interface for it, etc etc.
+
+## What role do our notaries play?
+
+Our notaries will run the main chain, which will be a multicore application, running the Tendermint consensus algorithm. Block time is 3-5 seconds. Notaries will not be required to run asset chains. We can also keep notarising the new main chain to BTC for extra security. Being a notary is expected to be more involved in terms of infrastructure in the very long run; notaries will need some dev-ops savvy, and possibly the ability to administer a separate database cluster such as PostgreSQL, that could be a good direction to take, again I'm not sure yet.
