@@ -37,3 +37,9 @@ Another reason to make a new chain, is that we can easily get a massive performa
 ## What role do our notaries play?
 
 Our notaries will run the main chain, which will be a multicore application, running the Tendermint consensus algorithm. Block time is 3-5 seconds. Notaries will not be required to run asset chains. We can also keep notarising the new main chain to BTC for extra security. Being a notary is expected to be more involved in terms of infrastructure in the very long run; notaries will need some dev-ops savvy, and possibly the ability to administer a separate database cluster such as PostgreSQL, that could be a good direction to take, again I'm not sure yet.
+
+## What are the scalability properties of such a system?
+
+Linear scalability. The bottleneck of the current architecture is each notary having to run each assetchain; O(notaries*assetchains), similar to quadratic scalability. When the notaries just need to run a fixed number of chains, independently of how many assetchains there are, then we are back to linear scalability.
+
+In truth, running 1000 instances of komodod is a big headache, each instance uses 1GB of ram even if it's doing nothing. And application developers won't be able to convince notaries to run all of their on-chain functions. The notaries become a choke-point.
