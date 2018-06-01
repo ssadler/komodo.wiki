@@ -11,7 +11,7 @@ Many parts of the data structure will be taken verbatim from Ethereum. It'll pro
 
 ### Differences from Ethereum
 
-* Will use Tendermint for consensus
+* Will use Tendermint for consensus. Won't have block uncles or anything like that.
 * Won't support Ethereum VM, won't support creation of contracts using turing complete on-chain language
 * Contracts will be native chain code, initially in C++ and later on with an API for other languages.
 * Won't use gas in many cases. Gas will generally stay at 0.
