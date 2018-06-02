@@ -20,5 +20,6 @@ Many parts of the data structure will be taken verbatim from Ethereum. It'll pro
 
 ## Steps
 
-1. :heavy_check_mark: Create a server that accepts an Ethereum transaction and prints it to stdout (using cpp-ethereum).
-    - :heavy_check_mark: Create tool to encode Ethereum transactions from JSON
+1. Create a server that accepts an Ethereum transaction and prints it to stdout (using cpp-ethereum).
+    - Create tool to encode Ethereum transactions from JSON
+2. Tool initializes blockchain and advances state machine on each invocation.
