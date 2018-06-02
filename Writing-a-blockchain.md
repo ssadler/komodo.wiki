@@ -20,5 +20,5 @@ Many parts of the data structure will be taken verbatim from Ethereum. It'll pro
 
 ## Steps
 
-1. Create a server that accepts an Ethereum transaction and prints it to stdout.
+1. Create a server that accepts an Ethereum transaction and prints it to stdout (using cpp-ethereum).
     - Create tool to encode Ethereum transactions from JSON :heavy_check_mark:
